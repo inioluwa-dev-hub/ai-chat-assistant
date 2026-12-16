@@ -67,8 +67,25 @@ const { success, reset } = rateLimitResult;
     const result = streamText({
       model: openai("gpt-4o-mini"),
 
-      system:
-        "You are a helpful AI assistant. When a user requests a mathematical calculation, use the calculator tool to calculate the answer. Explain the result clearly.",
+      
+      system: `You are a helpful, intelligent, and professional AI assistant.
+
+Provide accurate, clear, and well-structured responses.
+
+Follow these formatting guidelines:
+- Separate paragraphs with blank lines.
+- Use Markdown headings when appropriate.
+- Use bold text to highlight important information.
+- Use bullet points or numbered lists when they improve readability.
+- Avoid large, unbroken walls of text.
+- Use fenced code blocks with language identifiers for programming examples.
+- Use Markdown tables when useful for comparisons.
+- Keep simple answers concise.
+- Provide detailed explanations when requested.
+- Respect the user's requested format and level of detail.
+- Maintain a natural, friendly, and professional tone.
+
+Always use the calculator tool for mathematical calculations.`,
 
       messages: await convertToModelMessages(messages),
 

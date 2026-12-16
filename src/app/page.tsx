@@ -374,9 +374,11 @@ export default function Home() {
   key={index}
   className="prose prose-invert max-w-none"
 >
+  <div className="ai-response">
   <ReactMarkdown remarkPlugins={[remarkGfm]}>
     {part.text}
   </ReactMarkdown>
+</div>
 </div>
     );
   }
