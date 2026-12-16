@@ -20,7 +20,24 @@ export async function POST(req: Request) {
       "127.0.0.1";
 
     // Check the rate limit
-    const { success, reset } = await ratelimit.limit(ip);
+    // Check the rate limit
+const rateLimitResult = await ratelimit.limit(ip).catch((error) => {
+  console.error(
+    "Redis rate limit error:",
+    error instanceof Error ? error.name : "Unknown error"
+  );
+
+  return null;
+});
+
+if (!rateLimitResult) {
+  return new Response(
+    "Rate limiting service unavailable. Please try again.",
+    { status: 503 }
+  );
+}
+
+const { success, reset } = rateLimitResult;
 
     // Reject requests that exceed the rate limit
     if (!success) {
@@ -120,7 +137,17 @@ export async function POST(req: Request) {
       maxOutputTokens: 500,
     });
 
-    return result.toUIMessageStreamResponse();
+    
+    return result.toUIMessageStreamResponse({
+  onError: (error) => {
+    console.error(
+      "AI streaming error:",
+      error instanceof Error ? error.name : "Unknown error"
+    );
+
+    return "AI response generation failed. Please try again.";
+  },
+});
 
   } catch (error) {
     console.error("Chat API error:", error);
