@@ -233,7 +233,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-950 text-white">
+    <div className="flex h-dvh overflow-hidden bg-gray-950 text-white">
 
       <Sidebar
         conversations={conversations}
@@ -246,33 +246,33 @@ export default function Home() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      <main className="flex-1 min-w-0 flex flex-col">
+      <main className="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
 
         {/* Header */}
-        <header className="p-5 border-b border-gray-800 flex items-center justify-center relative">
+        <header className="shrink-0 px-3 py-4 md:p-5 border-b border-gray-800 flex items-center justify-between gap-2 md:justify-center relative">
 
           {/* Mobile sidebar button */}
           <button
             onClick={() => setSidebarOpen(true)}
-            className="absolute left-5 md:hidden text-2xl"
+            className="shrink-0 md:hidden text-2xl"
             aria-label="Open sidebar"
           >
             ☰
           </button>
 
           {/* App title */}
-          <div className="text-center">
-            <h1 className="text-2xl font-bold">
+          <div className="flex-1 min-w-0 text-center">
+            <h1 className="text-base sm:text-xl md:text-2xl font-bold"> 
               AI Chat Assistant
             </h1>
 
-            <p className="text-gray-400 text-sm">
-              Your personal AI assistant
-            </p>
+            <p className="text-gray-400 text-xs md:text-sm">
+  Your personal AI assistant
+</p>
           </div>
 
           {/* Theme toggle and Export button */}
-          <div className="absolute right-5 flex items-center gap-3">
+          <div className="shrink-0 flex items-center gap-2 md:absolute md:right-5 md:gap-3">
 
             <button
               onClick={toggleTheme}
@@ -299,7 +299,7 @@ export default function Home() {
           aria-label="Chat conversation"
           aria-live="polite"
           aria-relevant="additions text"
-          className="flex-1 w-full max-w-3xl mx-auto p-5 space-y-5"
+          className="flex-1 min-h-0 overflow-y-auto w-full max-w-3xl mx-auto p-5 space-y-5"
         >
 
           {messages.length === 0 && (
@@ -556,7 +556,7 @@ export default function Home() {
         </section>
 
         {/* Message input */}
-        <footer className="p-5 border-t border-gray-800">
+        <footer className="shrink-0 p-5 border-t border-gray-800">
 
           <form
             onSubmit={handleSubmit}
@@ -564,12 +564,14 @@ export default function Home() {
           >
 
             <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask me anything..."
-              aria-label="Type your message"
-              className="flex-1 min-w-0 bg-gray-800 rounded-xl px-4 py-3 outline-none"
-            />
+  id="chat-input"
+  name="message"
+  value={input}
+  onChange={(e) => setInput(e.target.value)}
+  placeholder="Ask me anything..."
+  aria-label="Type your message"
+  className="flex-1 min-w-0 bg-gray-800 rounded-xl px-4 py-3 outline-none"
+/>
 
             {status === "streaming" || status === "submitted" ? (
               <button
