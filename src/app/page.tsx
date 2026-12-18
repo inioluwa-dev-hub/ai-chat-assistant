@@ -466,44 +466,48 @@ export default function Home() {
                 </button>
               )}
 
-              {/* Copy button for assistant messages */}
-              {message.role === "assistant" && (
-                <button
-                  onClick={async () => {
-                    const textToCopy = message.parts
-                      .map((part) =>
-                        part.type === "text" ? part.text : ""
-                      )
-                      .join("\n");
+              {/* Assistant message actions */}
+{message.role === "assistant" && (
+  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+    {/* Copy button */}
+    <button
+      type="button"
+      onClick={async () => {
+        const textToCopy = message.parts
+          .map((part) =>
+            part.type === "text" ? part.text : ""
+          )
+          .join("\n");
 
-                    try {
-                      await navigator.clipboard.writeText(textToCopy);
-                      setCopiedMessageId(message.id);
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          setCopiedMessageId(message.id);
 
-                      setTimeout(() => {
-                        setCopiedMessageId(null);
-                      }, 2000);
-                    } catch (error) {
-                      console.error("Could not copy message:", error);
-                    }
-                  }}
-                  className="mt-3 text-sm text-gray-400 hover:text-white transition"
-                >
-                  {copiedMessageId === message.id ? "✓ Copied!" : "📋 Copy"}
-                </button>
-              )}
+          setTimeout(() => {
+            setCopiedMessageId(null);
+          }, 2000);
+        } catch (error) {
+          console.error("Could not copy message:", error);
+        }
+      }}
+      className="text-sm text-gray-400 hover:text-white transition"
+    >
+      {copiedMessageId === message.id ? "✓ Copied!" : "📋 Copy"}
+    </button>
 
-              {/* Regenerate response */}
-              {message.role === "assistant" &&
-                message.id === messages[messages.length - 1]?.id &&
-                status === "ready" && (
-                  <button
-                    onClick={() => regenerate()}
-                    className="mt-4 text-sm text-blue-400 hover:text-blue-300 transition"
-                  >
-                    ↻ Regenerate response
-                  </button>
-                )}
+    {/* Regenerate response */}
+    {message.id === messages[messages.length - 1]?.id &&
+      status === "ready" && (
+        <button
+          type="button"
+          onClick={() => regenerate()}
+          className="text-sm text-blue-400 hover:text-blue-300 transition"
+        >
+          ↻ Regenerate response
+        </button>
+      )}
+  </div>
+)}
 
             </div>
           ))}
