@@ -216,6 +216,71 @@ Testing has included desktop browsers, incognito browsing, mobile device emulati
 
 These are manual testing results rather than automated test coverage or formal accessibility certification.
 
+## Engineering Case Study
+
+Read the [Engineering Case Study](CASE_STUDY.md) to explore
+the project's technical challenges, architectural decisions,
+performance optimization, testing results and future improvements.
+
+## Performance Benchmarks
+
+The deployed application was evaluated using Chrome Lighthouse
+on desktop and simulated mobile devices.
+
+### Lighthouse Scores
+
+| Category | Desktop Before | Desktop After | Latest Mobile |
+|---|---:|---:|---:|
+| Performance | 92 | 100 | 84 |
+| Accessibility | 100 | 100 | 100* |
+| Best Practices | 100 | 100 | 100* |
+| SEO | 100 | 100 | 100* |
+
+*Mobile category scores verified in earlier post-optimization audits.
+
+### Desktop Performance Metrics
+
+| Metric | Before | After |
+|---|---:|---:|
+| First Contentful Paint | 1.0 s | 0.4 s |
+| Largest Contentful Paint | 1.0 s | 0.6 s |
+| Total Blocking Time | 160 ms | 50 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Speed Index | 1.5 s | 0.5 s |
+
+### Optimization Approach
+
+- Implemented lazy loading for the Markdown rendering component.
+- Deferred Markdown dependencies until message rendering.
+- Improved responsive Markdown table styling.
+- Observed an approximately 18.8% reduction in estimated unused
+  JavaScript in two post-optimization mobile audits.
+
+### Lighthouse Reports
+
+#### Desktop
+
+![Desktop Lighthouse Results](assets/lighthouse-desktop-after.png)
+
+#### Mobile
+
+![Mobile Lighthouse Results](assets/lighthouse-mobile-after.png)
+
+[Desktop baseline](assets/lighthouse-desktop.png) |
+[Mobile baseline](assets/lighthouse-mobile.png)
+
+### Benchmark Limitations
+
+Post-optimization mobile performance scores ranged from 74 to 84,
+with a median of 79.5 compared with an original baseline of 80.
+
+These results represent individual Lighthouse laboratory audits,
+not guaranteed real-world performance. The observed changes cannot
+be attributed solely to lazy loading without further controlled testing.
+
+Reducing mobile main-thread blocking time remains a future
+optimization priority.
+
 ## Known Limitations
 
 - Conversations are stored locally in the browser rather than synchronized across devices.
