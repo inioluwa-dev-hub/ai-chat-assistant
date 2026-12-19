@@ -1,12 +1,19 @@
 "use client";
 
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import dynamic from "next/dynamic";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useEffect, useState } from "react";
 import Sidebar, { type Conversation } from "@/components/Sidebar";
 
+const MarkdownMessage = dynamic(
+  () => import("@/components/MarkdownMessage"),
+  {
+    loading: () => (
+      <p className="text-gray-400">Loading message...</p>
+    ),
+  }
+);
 const STORAGE_KEY = "ai-studio-conversations";
 
 export default function Home() {
@@ -374,11 +381,7 @@ export default function Home() {
   key={index}
   className="prose prose-invert max-w-none"
 >
-  <div className="ai-response">
-  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-    {part.text}
-  </ReactMarkdown>
-</div>
+  <MarkdownMessage text={part.text} />
 </div>
     );
   }

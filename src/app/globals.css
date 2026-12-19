@@ -231,3 +231,31 @@ html[data-theme="light"] aside input {
 html[data-theme="light"] #chat-input {
   border: 1px solid #d1d5db;
 }
+
+/* Markdown table formatting */
+.ai-response table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.ai-response th,
+.ai-response td {
+  border: 1px solid #64748b;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.ai-response th {
+  background-color: rgba(100, 116, 139, 0.15);
+  font-weight: 600;
+}
+
+.ai-response tr:nth-child(even) {
+  background-color: rgba(100, 116, 139, 0.05);
+}
+
+.ai-response {
+  overflow-x: auto;
+}
