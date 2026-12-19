@@ -42,3 +42,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original demo recordings
+/assets/streaming-demo.mp4
+/assets/calculator-demo.mp4
+/assets/retry-demo.mp4
