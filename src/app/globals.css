@@ -183,3 +183,51 @@ input:focus-visible {
 *::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Sidebar conversation styling - dark mode */
+.conversation-active {
+  background-color: #374151;
+}
+
+.conversation-inactive:hover {
+  background-color: #1f2937;
+}
+
+/* Sidebar conversation styling - light mode */
+html[data-theme="light"] .conversation-active {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+html[data-theme="light"] .conversation-inactive:hover {
+  background-color: #f3f4f6;
+}
+
+/* Improve sidebar action contrast in light mode */
+html[data-theme="light"] aside .text-blue-400 {
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] aside .text-red-400 {
+  color: #b91c1c;
+}
+
+html[data-theme="light"] aside .text-green-400 {
+  color: #15803d;
+}
+
+html[data-theme="light"] aside .text-gray-300 {
+  color: #6b7280;
+}
+
+/* Improve rename input in light mode */
+html[data-theme="light"] aside input {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #111827;
+}
+
+/* Improve message input visibility in light mode */
+html[data-theme="light"] #chat-input {
+  border: 1px solid #d1d5db;
+}

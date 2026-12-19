@@ -119,11 +119,11 @@ export default function Sidebar({
               conversations.map((chat) => (
                 <div
                   key={chat.id}
-                  className={`rounded-lg p-2 ${
-                    activeId === chat.id
-                      ? "bg-gray-700"
-                      : "hover:bg-gray-800"
-                  }`}
+                  className={`rounded-lg p-2 transition-colors ${
+  activeId === chat.id
+    ? "conversation-active"
+    : "conversation-inactive"
+}`}
                 >
                   {editingId === chat.id ? (
                     <form
