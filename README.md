@@ -1,36 +1,258 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chat Assistant
+
+A responsive, full-stack AI chat application featuring real-time streaming, persistent conversations, integrated calculator tools, and a modern chat interface with light and dark themes.
+
+Built with Next.js, TypeScript, OpenAI, and the Vercel AI SDK.
+
+![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Live Demo
+
+**[Launch AI Chat Assistant](https://ai-chat-app-rouge-beta.vercel.app)**
+
+[Watch the application demo](./assets/demo.mp4)
+
+The demo showcases real-time AI streaming, response cancellation, calculator tool integration, and recovery from a simulated network failure.
+
+## Screenshots
+
+### Dark Mode
+
+![Dark mode interface](./assets/desktop-dark.png)
+
+### Light Mode
+
+![Light mode interface](./assets/desktop-light.png)
+
+### Mobile Experience
+
+<img src="./assets/mobile.png" alt="Responsive mobile chat interface" width="300">
+
+### Integrated Calculator Tool
+
+![Calculator tool demonstration](./assets/calculator-tool.png)
+
+## Key Features
+
+- **Real-time AI streaming:** Responses appear progressively as they are generated.
+- **Stop generation:** Cancel an ongoing AI response.
+- **Conversation management:** Create, switch, rename, and delete conversations.
+- **Conversation persistence:** Restore previous conversations after refreshing the browser.
+- **Message editing:** Edit previously submitted messages.
+- **Response regeneration:** Generate an alternative AI response.
+- **Copy responses:** Copy AI-generated text with a single click.
+- **Calculator integration:** Perform arithmetic and percentage calculations using an integrated tool.
+- **Markdown rendering:** Display headings, lists, tables, and code blocks.
+- **Error recovery:** Retry failed requests without restarting the application.
+- **Light and dark themes:** Switch between two interface themes.
+- **Chat export:** Export conversations as text files.
+- **Responsive design:** Use the application on desktop and mobile devices.
+- **API rate limiting:** Protect the chat endpoint against excessive requests.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js | Full-stack application framework |
+| React | Interactive user interface |
+| TypeScript | Type-safe application development |
+| Tailwind CSS | Responsive styling |
+| OpenAI API | AI response generation |
+| Vercel AI SDK | Streaming and tool integration |
+| Upstash Redis | API rate limiting |
+| Zod | Tool input validation |
+| React Markdown | Markdown response rendering |
+| Vercel | Production hosting and deployment |
+
+## Application Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Chat Interface]
+    B --> C[Next.js Chat API]
+    C --> D[Upstash Redis Rate Limiter]
+    D --> E[Vercel AI SDK]
+    E --> F[OpenAI API]
+    E <--> G[Calculator Tool]
+    E --> H[Streaming Response]
+    H --> B
+    B <--> I[Browser Conversation Storage]
+```
+
+The frontend manages the chat interface, conversation history, and user interactions. The backend validates request limits, communicates with the AI model, executes supported calculator operations, and streams responses back to the client.
+
+## Engineering Decisions
+
+### Streaming Responses
+
+Streaming improves perceived responsiveness by displaying generated text progressively instead of waiting for the entire response to finish.
+
+### Rate Limiting
+
+The chat API uses Upstash Redis with a sliding-window rate limit of 10 requests per minute per IP address.
+
+Requests exceeding the limit receive an HTTP 429 response.
+
+### Tool Integration
+
+The calculator tool supports addition, subtraction, multiplication, division, and percentage calculations. Zod validates tool inputs, and division by zero is handled explicitly.
+
+### Error Handling
+
+The application provides user-facing error messages and retry functionality. Backend errors are handled without exposing sensitive credentials to the client.
+
+### Environment Security
+
+API credentials are managed through environment variables. Local environment files are excluded from version control, and an environment template is provided for setup.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20.9 or newer
+- npm
+- An OpenAI API key
+- An Upstash Redis database
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/inioluwa-dev-hub/ai-chat-assistant.git
+cd ai-chat-assistant
+```
+
+### 2. Install Dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root using `.env.example` as a template.
+
+```env
+OPENAI_API_KEY=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
+
+Populate these variables with your own credentials.
+
+Never commit `.env.local` or share your API keys publicly.
+
+### 4. Start the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Run a Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+ai-chat-assistant/
+├── assets/
+│   ├── desktop-dark.png
+│   ├── desktop-light.png
+│   ├── mobile.png
+│   ├── calculator-tool.png
+│   └── demo.mp4
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── chat/
+│   │   │       └── route.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   └── Sidebar.tsx
+│   └── lib/
+│       └── ratelimit.ts
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── package.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing and Accessibility
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application has undergone manual functional testing in local development and production environments.
 
-## Deploy on Vercel
+| Test | Result |
+| --- | --- |
+| AI response streaming | Passed |
+| Stop generation | Passed |
+| Response regeneration | Passed |
+| Message editing | Passed |
+| Copy response | Passed |
+| Conversation persistence | Passed |
+| Conversation renaming and deletion | Passed |
+| Calculator tool execution | Passed |
+| Error recovery and retry | Passed |
+| Light and dark theme switching | Passed |
+| Chat export | Passed |
+| Mobile responsiveness | Passed |
+| API rate limiting | Passed |
+| Production build | Passed |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Accessibility improvements include visible keyboard focus indicators, accessible labels for selected interface controls, improved form field identification, responsive layouts, and improved light-mode colour contrast.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Testing has included desktop browsers, incognito browsing, mobile device emulation, and a physical mobile device.
+
+These are manual testing results rather than automated test coverage or formal accessibility certification.
+
+## Known Limitations
+
+- Conversations are stored locally in the browser rather than synchronized across devices.
+- User authentication and cloud-based conversation storage are not implemented.
+- AI responses depend on external API availability and usage limits.
+- Rate limiting is IP-based rather than account-based.
+- Automated test coverage and formal accessibility auditing remain future improvements.
+
+## Future Improvements
+
+- User authentication and account management.
+- Database-backed conversation storage.
+- Cross-device conversation synchronization.
+- Additional AI tools and file upload support.
+- Automated unit, integration, and end-to-end testing.
+- Performance monitoring and accessibility auditing.
+
+## Deployment
+
+The application is deployed on Vercel with production environment variables configured through the Vercel dashboard.
+
+Updates pushed to the connected GitHub branch trigger new deployments.
+
+## License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](./LICENSE) file for details.
+
+## Author
+
+**Inioluwa Heritage**
+
+Developer passionate about building practical, responsive, and intelligent web applications.
+
+[GitHub Profile](https://github.com/inioluwa-dev-hub)
+
+---
+
+Built with Next.js, TypeScript, and OpenAI.
