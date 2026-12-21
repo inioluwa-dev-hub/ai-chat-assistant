@@ -258,16 +258,12 @@ on desktop and simulated mobile devices.
 
 ### Lighthouse Reports
 
-#### Desktop
 
-![Desktop Lighthouse Results](assets/lighthouse-desktop-after.png)
+| Desktop Lighthouse Results | Mobile Lighthouse Results |
+| :---: | :---: |
+| <img src="assets/lighthouse-desktop-after.png" width="400" alt="Desktop Lighthouse Results"> | <img src="assets/lighthouse-mobile-after.png" width="400" alt="Mobile Lighthouse Results"> |
+| [View desktop baseline](assets/lighthouse-desktop.png) | [View mobile baseline](assets/lighthouse-mobile.png) |
 
-#### Mobile
-
-![Mobile Lighthouse Results](assets/lighthouse-mobile-after.png)
-
-[Desktop baseline](assets/lighthouse-desktop.png) |
-[Mobile baseline](assets/lighthouse-mobile.png)
 
 ### Benchmark Limitations
 
